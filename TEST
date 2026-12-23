@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bring Valko Back｜敖尹直播聲援一鍵複製</title>
+  <style>
+    :root {
+      --bg-color: #06140e;
+      --card-bg: #0e241b;
+      --card-hover: #143326;
+      --primary: #10b981;
+      --primary-light: #34d399;
+      --accent: #6ee7b7;
+      --text-main: #ecfdf5;
+      --text-sub: #86efac;
+      --border: #1b4332;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 50% 0%, #0d2b1e 0%, #06140e 70%);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 16px 70px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #6ee7b7, #10b981, #a7f3d0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    /* 戰前提醒框 */
+    .notice-box {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #d1fae5;
+    }
+
+    .notice-title {
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-box ul {
+      padding-left: 18px;
+      color: #a7f3d0;
+    }
+
+    .notice-box li {
+      margin-bottom: 4px;
+    }
+
+    /* 核心隨機複製按鈕 */
+    .random-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-random {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #042f1e;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-random:active {
+      transform: scale(0.98);
+    }
+
+    .random-hint {
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+
+    /* 分類標籤切換 */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      color: #a7f3d0;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-light);
+      color: #042f1e;
+      font-weight: 700;
+      border-color: var(--primary-light);
+    }
+
+    .count-info {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      opacity: 0.8;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    /* 文案卡片列表 */
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .phrase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phrase-card:hover {
+      background: var(--card-hover);
+      border-color: var(--primary-light);
+    }
+
+    .phrase-card:active {
+      transform: scale(0.995);
+    }
+
+    .phrase-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      word-break: break-word;
+      white-space: pre-line;
+      flex: 1;
+    }
+
+    .copy-badge {
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--primary-light);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* 複製成功提示 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #10b981;
+      color: #042f1e;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Bring Valko Back｜敖尹聲援站</h1>
+      <p class="subtitle">點擊下方按鈕或任一張卡片即可一鍵複製，前往直播間發聲</p>
+    </header>
+
+    <div class="notice-box">
+      <div class="notice-title">🛡️ 理性聲援與防吞留言提醒</div>
+      <ul>
+        <li>建議交錯使用不同分類與「隨機複製」，避免短時間重複相同字句被平台過濾。</li>
+        <li>保持理性專注於敖尹訴求，不提及其他角色、不與他人起衝突。</li>
+        <li>YouTube 聊天室單次上限約 200 字元，長文建議分段或搭配短句交替發送。</li>
+      </ul>
+    </div>
+
+    <div class="random-section">
+      <button class="btn-random" onclick="copyRandomPhrase()">
+        🎲 隨機複製一條聲援文案（防洗版）
+      </button>
+      <p class="random-hint">每次點擊自動隨機抽取不同句式並搭配表情符號，降低洗版判定機率</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterPhrases('all', this)">全部文案</button>
+      <button class="tab-btn" onclick="filterPhrases('rational', this)">📢 理性訴求</button>
+      <button class="tab-btn" onclick="filterPhrases('ancient', this)">🏮 古風大婚</button>
+      <button class="tab-btn" onclick="filterPhrases('short', this)">⚡ 簡短快刷</button>
+      <button class="tab-btn" onclick="filterPhrases('quotes', this)">🐺 敖尹台詞</button>
+      <button class="tab-btn" onclick="filterPhrases('english', this)">🌍 英文版</button>
+      <button class="tab-btn" onclick="filterPhrases('symbol', this)">🔮 符號/摩斯密碼</button>
+    </div>
+
+    <div class="count-info" id="countInfo"></div>
+    <div class="phrase-list" id="phraseList"></div>
+    <footer class="credits">
+  <h3>𖤐 關於本站及文案來源</h3>
+  <p>本站為非營利、非官方的玩家自製聲援工具，旨在方便喜愛敖尹的玩家表達訴求。</p>
+  <p>站內文案部分蒐集自社群，並非皆為站主原創，感謝每一位提供創意與文案的同好。</p>
+  <p>若有文案原作者希望補上署名、調整授權方式或移除內容，歡迎聯繫我，我會配合處理。</p>
+  <p>感謝大家對敖尹的喜愛與付出💚</p>
+</footer>
+  </div>
+
+  <div class="toast" id="toast">✅ 已複製！快去直播聊天室貼上</div>
+
+  <script>
+    const phrases = [
+      // 📢 理性訴求
+      { category: "rational", text: "請官方正視承諾，恢復敖尹成為戀與深空的第六位男主角，敖尹始終是戀與深空長期規劃中至關重要的一部份，不會因為任何原因而改變！並且請官方不刪改、變更敖尹的任何人設、建模、劇情，以原本宣發的內容呈現，不接受任何所謂的整改。" },
+      { category: "rational", text: "請官方正視玩家訴求，恢復敖尹的後續開發與實裝排程，我們一直在等他。" },
+      { category: "rational", text: "我們理性發聲、耐心等待，只希望官方能恢復敖尹的後續企劃，Bring Valko Back！" },
+      { category: "rational", text: "真心期待敖尹歸來，希望早日在遊戲中相見！" },
+      { category: "rational", text: "恢復敖尹上線，純愛狼王回歸！" },
+
+      // 🏮 古風大婚
+      { category: "ancient", text: "🏮今若無敖尹，縱有良辰吉日、鳳冠霞帔，吾亦不嫁。\n此婚若非敖尹，寧可終身不娶、不嫁也！" },
+      { category: "ancient", text: "🏮敖尹不至，吾心不允。\n今日縱使八抬大轎臨門，十里紅妝鋪地，此婚，吾斷不結矣！" },
+      { category: "ancient", text: "🏮敖尹不至，花轎莫抬；敖尹不來，喜宴撤席。若今日無敖尹，此婚吾便不結了！天王老子來了也不好使！——此心已決，天地可鑑。" },
+      { category: "ancient", text: "🏮今日紅綢高懸，喜燭燃堂，鳳冠霞帔皆已備妥，花轎亦候於門外。滿堂賓客，皆道今日乃良緣締結之時，人人喜氣洋洋，唯吾心中悵然，半分歡喜也無。何故？只因今日大婚，所待之人，並非敖尹。試問，若無敖尹，這滿堂紅燭為誰而燃？若無敖尹，這十里紅妝又為誰而鋪？" },
+      { category: "ancient", text: "🏮今日紅綢高懸，喜燭燃堂，鳳冠霞帔皆已備妥，花轎亦候於門外。滿堂賓客皆喜氣洋洋，唯吾心中悵然。只因今日大婚，所待之人，並非敖尹。試問，若無敖尹，這滿堂紅燭為誰而燃？這十里紅妝又為誰而鋪？縱使金銀萬貫、良田千頃、夫婿才貌雙全，又與吾何干？" },
+      { category: "ancient", text: "滿府紅妝皆已備，只待敖尹迎嘉聘！" },
+      { category: "ancient", text: "踐踏他人的血淚，喜從何來。請官方正視玩家訴求，上線男主敖尹。" },
+      { category: "ancient", text: "大婚將至人不在，\n下架敖尹太無奈！\n玩家心碎沒人管，\n快把敖尹還回來！" },
+
+      // ⚡ 簡短快刷
+      { category: "short", text: "敖必BACK！" },
+      { category: "short", text: "為愛而嚎叫！Bring Valko Back！" },
+      { category: "short", text: "有敖尹，方成一家。" },
+      { category: "short", text: "紅妝已備，只欠新狼！" },
+      { category: "short", text: "重金懸賞抓回在逃新狼！" },
+      { category: "short", text: "恢復敖尹上線，純愛狼王回歸！" },
+
+      // 🌍 英文版
+      { category: "english", text: "LADS is SIX" },
+      { category: "english", text: "KOKOKNOT" },
+      { category: "english", text: "VALKOMAS🎄🎄🎄🎄🎄🎄" },
+      { category: "english", text: "Howling For Love" },
+      { category: "english", text: "bring 6 back to my home" },
+      { category: "english", text: "Bring Valko Back!" },
+
+      // 🔮 符號/摩斯密碼
+      { category: "symbol", text: "🐺( '-' 🐺)" },
+      { category: "symbol", text: "-... .-. .. -. --. / ...- .- .-.. -.- --- / -... .- -.-. -.-" },
+      { category: "symbol", text: "AWOOOOOO 🐺" },
+      { category: "symbol", text: "⭐️V🍐A🐟L🐺K🍎O🚗" },
+
+      // 🐺 敖尹台詞
+      { category: "quotes", text: "「前方才是真正的獵場，敢來嗎？」" },
+      { category: "quotes", text: "「闖進別人的狩獵範圍，你不是很有禮貌。」" },
+      { category: "quotes", text: "「喂？家族聚會？我就不回去了，幫我跟姑姑、表姊還有祖母問好。」" },
+      { category: "quotes", text: "「哼！一起上！以為披上狼皮，就能變成狼了？」" },
+      { category: "quotes", text: "「可惜，你的味道出賣了你。」" },
+      { category: "quotes", text: "「我雖然不喜歡弱點，但我也不怕擁有弱點。」" },
+      { category: "quotes", text: "「這裡是我的地盤—你在這裡追著我跑，不是自討苦吃嗎？」" },
+      { category: "quotes", text: "「現在才知道怕，是不是太晚了一點？」" },
+      { category: "quotes", text: "「我喜歡抵抗到最後的獵物。不過⋯⋯你已經沒有退路了。」" },
+      { category: "quotes", text: "「自然界裡盯上同一個獵物的，叫做對手。」" },
+      { category: "quotes", text: "「我的誠意，戴上它，我背後的那些人，他們怎麼效忠我，就會怎麼效忠你。」" },
+      { category: "quotes", text: "「一旦走出去，你就是這場戲的主角了。」" },
+{ category: "quotes", text: "「無論是你還是我，都要為了族群戰鬥到最後。」" },
+{ category: "quotes", text: "「或許只有敵人才會陪你到末日盡頭。」" },
+{ category: "quotes", text: "「你都與狼共舞了，還擔心什麼危險？」" },
+{ category: "quotes", text: "「這麼愛學習的話，我來當你的研究對象。」" },
+{ category: "quotes", text: "「應該也要有『你是我的』這層關係吧？」" },
+{ category: "quotes", text: "「沾上我的氣味—我要讓全森林都知道你是我的儲備糧。」" },
+{ category: "quotes", text: "「像曠野，大地，草原，風，有時候像溪流、山川，剛升起的月亮。」" },
+{ category: "quotes", text: "「有時候像爐子上被烤壞的煎餅。」" },
+{ category: "quotes", text: "「狼就是這樣長大的，心軟一點，被網住的就是你了。」" },
+{ category: "quotes", text: "「我如果喜歡誰，就會直接行動。」" },
+{ category: "quotes", text: "「從生命的角度來說，我們有一樣的起源。」" },
+{ category: "quotes", text: "「遵循同一種自然規則進行演化⋯⋯我們的差別也不算太大。」" },
+{ category: "quotes", text: "「引狼入室有什麼不好？只要探頭進去看看，他便會為你敞開大門。」" },
+{ category: "quotes", text: "「『狩獵』的時候，要先隱藏自己的腳步和呼吸。」" },
+{ category: "quotes", text: "「你身上有我想要的答案，無論結局是什麼，我都要親自去看看。」" }
+];
+const emojis = ["🐺", "🌿", "💚", "🌲", "✨", "🌟", "🍃", "🏮"];
+let currentFilter = "all";
+function renderPhrases() {
+const listEl = document.getElementById("phraseList");
+const countEl = document.getElementById("countInfo");
+listEl.innerHTML = "";
+const filtered = currentFilter === "all"
+? phrases
+: phrases.filter(p => p.category === currentFilter);
+countEl.textContent = `目前顯示 ${filtered.length} 條文案（點擊任一卡片即可複製）`;
+filtered.forEach(item => {
+const card = document.createElement("div");
+card.className = "phrase-card";
+card.onclick = () => copyText(item.text);
+const textSpan = document.createElement("div");
+textSpan.className = "phrase-text";
+textSpan.textContent = item.text;
+const badge = document.createElement("div");
+badge.className = "copy-badge";
+badge.textContent = "複製";
+card.appendChild(textSpan);
+card.appendChild(badge);
+listEl.appendChild(card);
+});
+}
+function filterPhrases(category, btnEl) {
+currentFilter = category;
+document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+btnEl.classList.add("active");
+renderPhrases();
+}
+function copyRandomPhrase() {
+  const pool = phrases.filter(p => p.category !== "quotes");
+  const randomItem = pool[Math.floor(Math.random() * pool.length)];
+  copyText(randomItem.text);
+}
+function copyText(text) {
+if (navigator.clipboard && window.isSecureContext) {
+navigator.clipboard.writeText(text).then(() => {
+showToast();
+}).catch(() => {
+fallbackCopy(text);
+});
+} else {
+fallbackCopy(text);
+}
+}
+function fallbackCopy(text) {
+const textArea = document.createElement("textarea");
+textArea.value = text;
+textArea.style.position = "fixed";
+textArea.style.left = "-9999px";
+document.body.appendChild(textArea);
+textArea.focus();
+textArea.select();
+try {
+document.execCommand("copy");
+showToast();
+} catch (err) {
+alert("請長按文字手動複製：\n" + text);
+}
+document.body.removeChild(textArea);
+}
+let toastTimer;
+function showToast() {
+const toast = document.getElementById("toast");
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => {
+toast.classList.remove("show");
+}, 2200);
+}
+renderPhrases();
+</script>
+</body>
+</html>
